@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="Js/codigo.js"></script>
+    <title>ECSL │ Registro</title>
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-section">
+            <div class="formulario">
+                <form action="conexion.php" method="post" id="registroForm" onsubmit="return validarFormulario()">
+
+                    <!-- Nombre -->
+                    <div class="campo">
+                        <label for="nombre" id="nombreLabel">Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" required onfocus="ocultarLabel('nombreLabel')" onblur="mostrarLabel('nombreLabel')">
+                    </div>
+
+                    <!-- Correo electrónico -->
+                    <div class="campo">
+                        <label for="correo" id="correoLabel">Correo electrónico:</label>
+                        <input type="email" id="correo" name="correo" required onfocus="ocultarLabel('correoLabel')" onblur="mostrarLabel('correoLabel')">
+                    </div>
+
+                    <!-- Contraseña -->
+                    <div class="campo">
+                        <label for="contrasena" id="contrasenaLabel">Contraseña:</label>
+                        <input type="password" id="contrasena" name="contrasena" required onfocus="ocultarLabel('contrasenaLabel')" onblur="mostrarLabel('contrasenaLabel')">
+                    </div>
+
+                    <!-- Confirmar Contraseña -->
+                    <div class="campo">
+                        <label for="confirmarContrasena" id="confirmarContrasenaLabel">Confirmar Contraseña:</label>
+                        <input type="password" id="confirmarContrasena" name="confirmarContrasena" required onfocus="ocultarLabel('confirmarContrasenaLabel')" onblur="mostrarLabel('confirmarContrasenaLabel')">
+                    </div>
+
+                    <!-- Botón de Registro -->
+                    <div class="buttons">
+                        <button type="submit" class="login-btn">REGISTRARSE</button>
+                        <input type="button" value="INICIO" onclick="window.location.href='index.html'">
+                    </div>
+
+                    <!-- Enlace para iniciar sesión -->
+                    <div class="registrarse">
+                    </div>
+                    <br>
+                    <br>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="image-section">
+            <img src="img/fondo2.png" alt="Imagen decorativa">
+        </div>
+    </div>
+</body>
+
+</html>

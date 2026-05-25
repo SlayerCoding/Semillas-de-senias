@@ -1,0 +1,326 @@
+/* Configuración general */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    background-color: #f0f0f0;
+    font-family: 'Arial', sans-serif;
+    padding: 20px;
+}
+
+/* Contenedor del avatar - MÁS GRANDE */
+#canvas-container {
+    width: 100%;
+    max-width: 600px;
+    height: 500px;
+    border: 5px solid #5b4e84;
+    background-color: white;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* Control de input y botón */
+#controls {
+    position: relative;
+    top: -30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    z-index: 1000;
+    width: 100%;
+    max-width: 600px;
+    flex-wrap: wrap;
+}
+
+/* Estilo del input */
+#inputText {
+    padding: 12px 20px;
+    flex: 1;
+    min-width: 250px;
+    border: 2px solid #5b4e84;
+    border-radius: 25px;
+    font-size: 16px;
+    outline: none;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilo del botón */
+button {
+    padding: 12px 30px;
+    background-color: #5b4e84;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+/* Efecto hover del botón */
+button:hover {
+    background-color: #a78bfe;
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Fondo de nubes */
+#background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(#87CEEB, #fff);
+    z-index: -1;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    width: 200px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 100px;
+    filter: blur(2px);
+    animation: moveClouds 30s linear infinite;
+}
+
+@keyframes moveClouds {
+    from {
+        left: -250px;
+    }
+    to {
+        left: 100%;
+    }
+}
+
+/* Sol */
+#sun {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 100px;
+    height: 100px;
+    background: radial-gradient(circle, #FFD700, #FFA500);
+    border-radius: 50%;
+    z-index: 0;
+    box-shadow: 0 0 50px rgba(255, 165, 0, 0.8);
+}
+
+/* MEDIA QUERIES */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+    #canvas-container {
+        max-width: 550px;
+        height: 450px;
+    }
+
+    #controls {
+        max-width: 550px;
+    }
+}
+
+/* Tablets pequeñas (481px - 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 15px;
+    }
+
+    #canvas-container {
+        max-width: 100%;
+        height: 450px;
+        border-width: 4px;
+    }
+
+    #controls {
+        top: -25px;
+        gap: 12px;
+    }
+
+    #inputText {
+        font-size: 15px;
+        padding: 11px 18px;
+        min-width: 200px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 11px 24px;
+    }
+
+    #sun {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Móviles (hasta 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    #canvas-container {
+        height: 500px;
+        min-height: 500px;
+        border-width: 4px;
+        border-radius: 12px;
+        max-width: 100%;
+    }
+
+    #controls {
+        flex-direction: column;
+        top: -20px;
+        gap: 12px;
+        max-width: 100%;
+    }
+
+    #inputText {
+        width: 100%;
+        min-width: 100%;
+        font-size: 15px;
+        padding: 12px 18px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 16px;
+        padding: 13px 24px;
+    }
+
+    #sun {
+        width: 70px;
+        height: 70px;
+        top: 8px;
+        right: 8px;
+    }
+
+    .cloud {
+        width: 150px;
+        height: 45px;
+    }
+}
+
+/* Móviles pequeños (hasta 360px) */
+@media (max-width: 360px) {
+    body {
+        padding: 8px;
+    }
+
+    #canvas-container {
+        height: 450px;
+        min-height: 450px;
+        border-width: 3px;
+    }
+
+    #controls {
+        top: -18px;
+        gap: 10px;
+    }
+
+    #inputText {
+        font-size: 14px;
+        padding: 11px 16px;
+    }
+
+    button {
+        font-size: 15px;
+        padding: 12px 20px;
+    }
+
+    #sun {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Móviles muy pequeños (hasta 320px) */
+@media (max-width: 320px) {
+    #canvas-container {
+        height: 400px;
+        min-height: 400px;
+    }
+
+    #inputText {
+        font-size: 13px;
+        padding: 10px 14px;
+    }
+
+    button {
+        font-size: 14px;
+        padding: 11px 18px;
+    }
+
+    #sun {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+/* Orientación horizontal en móviles */
+@media (max-height: 600px) and (orientation: landscape) {
+    body {
+        padding: 5px;
+        overflow-y: auto;
+    }
+
+    #canvas-container {
+        height: 80vh;
+        max-height: 400px;
+        min-height: 300px;
+    }
+
+    #controls {
+        flex-direction: row;
+        top: -15px;
+        gap: 10px;
+    }
+
+    #inputText {
+        min-width: 200px;
+    }
+
+    button {
+        width: auto;
+    }
+
+    #sun {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* Para pantallas muy altas (modo retrato) */
+@media (min-height: 800px) and (max-width: 480px) {
+    #canvas-container {
+        height: 550px;
+        min-height: 550px;
+    }
+}
+
+/* iPhone SE y similares */
+@media (max-width: 375px) and (max-height: 667px) {
+    #canvas-container {
+        height: 480px;
+        min-height: 480px;
+    }
+}

@@ -1,0 +1,414 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    min-height: 500px;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-section {
+    width: 50%;
+    padding: 40px;
+    background-color: white;
+}
+
+.image-section {
+    width: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.image-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.logo h1 {
+    font-size: 24px;
+    font-weight: bold;
+    color: #5b4e84; 
+}
+
+.logo p {
+    font-size: 14px;
+    color: #5b4e84;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 32px;
+    color: #5b4e84;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 14px;
+    color: #959494;
+    margin-bottom: 20px;
+}
+
+.input-box {
+    margin-bottom: 20px;
+}
+
+.input-box label {
+    display: block;
+    margin-bottom: 5px;
+    color: #000000;
+    font-size: 14px;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    outline: none;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.remember-me input {
+    margin-right: 10px;
+}
+
+.forgot-password {
+    font-size: 14px;
+    color: #2d4723;
+    text-decoration: none;
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.login-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    background-color: #a78bfe;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #8e6fe0;
+}
+
+.signup-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    background-color: transparent;
+    color: #a78bfe;
+    border: 1px solid #a78bfe;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.signup-btn:hover {
+    background-color: #a78bfe;
+    color: white;
+}
+
+.campo {
+    position: relative;
+    border-bottom: 1px solid silver;
+    margin: 30px 0;
+}
+
+.campo input {
+    width: 100%;
+    outline: none;
+    background: none;
+    padding: 0 10px;
+    height: 50px;
+    font-size: 16px;
+    border: none;
+    transition: border-bottom 0.6s, color 0.6s;
+}
+
+.campo label {
+    position: absolute;
+    top: 50%;
+    left: 5px;
+    color: #adadad;
+    transform: translateY(-50%);
+    font-size: 16px;
+    pointer-events: none;
+    transition: .5s;
+}
+
+.recordar {
+    margin: -5px 0 20px 5px;
+    color: blue;
+    cursor: pointer;
+}
+
+.recordar:hover {
+    text-decoration: underline;
+}
+
+input[type="submit"],
+input[type="button"] {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    background-color: transparent;
+    color: #a78bfe;
+    border: 1px solid #a78bfe;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background-color: #a78bfe;
+    color: white;
+    border-color: rgb(148, 8, 184);
+    transition: .5s;
+}
+
+.registrarse {
+    margin: 30px 0;
+    text-align: center;
+    font-size: 16px;
+    color: black;
+}
+
+.registrarse a {
+    color: rgb(15, 15, 15);
+    text-decoration: none;
+}
+
+.registrarse a:hover {
+    text-decoration: underline;
+}
+
+/* MEDIA QUERIES PARA RESPONSIVIDAD */
+
+/* Tablets (768px - 1024px) */
+@media (max-width: 1024px) {
+    .container {
+        max-width: 750px;
+    }
+    
+    .login-section {
+        padding: 30px;
+    }
+    
+    h2 {
+        font-size: 28px;
+    }
+}
+
+/* Tablets pequeñas y móviles grandes (481px - 767px) */
+@media (max-width: 767px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        flex-direction: column;
+        max-width: 100%;
+        min-height: auto;
+    }
+    
+    .login-section {
+        width: 100%;
+        padding: 30px 20px;
+        order: 2;
+    }
+    
+    .image-section {
+        width: 100%;
+        height: 200px;
+        order: 1;
+    }
+    
+    .image-section img {
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .logo h1 {
+        font-size: 22px;
+    }
+    
+    h2 {
+        font-size: 24px;
+    }
+    
+    p {
+        font-size: 13px;
+    }
+    
+    .campo {
+        margin: 20px 0;
+    }
+    
+    .campo input {
+        height: 45px;
+        font-size: 15px;
+    }
+    
+    .buttons {
+        flex-direction: column;
+    }
+    
+    .login-btn,
+    input[type="submit"],
+    input[type="button"] {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+/* Móviles pequeños (hasta 480px) */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    
+    .login-section {
+        padding: 25px 15px;
+    }
+    
+    .logo h1 {
+        font-size: 20px;
+    }
+    
+    .logo p {
+        font-size: 12px;
+    }
+    
+    h2 {
+        font-size: 22px;
+        margin-bottom: 8px;
+    }
+    
+    p {
+        font-size: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .input-box {
+        margin-bottom: 15px;
+    }
+    
+    .input-box label {
+        font-size: 13px;
+    }
+    
+    .input-box input {
+        padding: 8px;
+        font-size: 14px;
+    }
+    
+    .campo {
+        margin: 15px 0;
+    }
+    
+    .campo input {
+        height: 40px;
+        font-size: 14px;
+    }
+    
+    .campo label {
+        font-size: 14px;
+    }
+    
+    .options {
+        font-size: 12px;
+    }
+    
+    .login-btn,
+    input[type="submit"],
+    input[type="button"] {
+        padding: 10px;
+        font-size: 14px;
+    }
+    
+    .registrarse {
+        font-size: 14px;
+        margin: 20px 0;
+    }
+    
+    .image-section {
+        height: 150px;
+    }
+    
+    .image-section img {
+        height: 150px;
+    }
+}
+
+/* Móviles muy pequeños (hasta 360px) */
+@media (max-width: 360px) {
+    .login-section {
+        padding: 20px 12px;
+    }
+    
+    h2 {
+        font-size: 20px;
+    }
+    
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .image-section {
+        height: 120px;
+    }
+    
+    .image-section img {
+        height: 120px;
+    }
+}

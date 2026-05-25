@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECSL ┃ Voz y señas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+    <link rel="stylesheet" href="css/texto.css" />
+</head>
+
+<body>
+
+    <!-- Contenido principal -->
+    <main>
+        <div class="container">
+            <img id="imagen" src="img/voz.png">
+        </div>
+        <button onclick="VozATexto()">Grabar</button>
+        <p id="VozATexto">Texto</p>
+        <a href="eleccion.html">Volver</a>
+    </main>
+
+    <!-- CRÍTICO: Agregar cordova.js PRIMERO -->
+    <script type="text/javascript" src="cordova.js"></script>
+    
+    <!-- Luego tu script -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>

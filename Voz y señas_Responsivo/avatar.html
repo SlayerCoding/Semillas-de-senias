@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar 3D</title>
+    <link rel="stylesheet" href="css/stylesavatar.css">
+</head>
+
+<body>
+    <div id="background"></div>
+
+    <div id="controls">
+        <input type="text" id="inputText" placeholder="Dale click en grabar" />
+        <button onclick="VozATexto()">Grabar</button>
+    </div>
+
+    <div id="sun"></div> <!-- Sol -->
+
+    <div id="canvas-container"></div> <!-- Contenedor del avatar -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+    <script src="js/scriptavatar.js"></script>
+</body>
+
+</html>
